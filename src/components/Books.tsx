@@ -133,28 +133,33 @@ export function Books() {
                           <label className="item-progress-label" htmlFor={`page-${book.id}`}>
                             Página
                           </label>
-                          <div className="item-progress-inputs">
-                            <input
-                              id={`page-${book.id}`}
-                              type="number"
-                              min={0}
-                              max={total}
-                              value={current}
-                              aria-label={`Página atual de ${book.title}`}
-                              onChange={(event) => {
-                                const next = clampPage(
-                                  Math.floor(Number(event.target.value) || 0),
-                                  total,
-                                )
-                                dispatch({
-                                  type: 'update-book',
-                                  book: { ...book, currentPage: next },
-                                })
-                              }}
-                            />
-                            <span className="muted">de {total}</span>
-                            <span className="item-progress-pct">{percent}%</span>
-                          </div>
+                          <span className="item-progress-pct">{percent}%</span>
+                        </div>
+                        <div className="progress-readout">
+                          <input
+                            id={`page-${book.id}`}
+                            className="progress-readout-input"
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            max={total}
+                            value={current}
+                            aria-label={`Página atual de ${book.title}`}
+                            onChange={(event) => {
+                              const next = clampPage(
+                                Math.floor(Number(event.target.value) || 0),
+                                total,
+                              )
+                              dispatch({
+                                type: 'update-book',
+                                book: { ...book, currentPage: next },
+                              })
+                            }}
+                          />
+                          <span className="progress-readout-sep" aria-hidden="true">
+                            /
+                          </span>
+                          <span className="progress-readout-total">{total}</span>
                         </div>
                         <ProgressBar value={percent} />
                       </div>
@@ -248,7 +253,9 @@ export function Books() {
           <div className="form-grid">
             <Field label="Total de páginas">
               <input
+                className="input-count"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 value={draft.totalPages || 0}
                 onChange={(e) =>
@@ -262,7 +269,9 @@ export function Books() {
             </Field>
             <Field label="Página atual">
               <input
+                className="input-count"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 max={draft.totalPages || undefined}
                 value={draft.currentPage || 0}

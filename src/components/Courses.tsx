@@ -132,28 +132,33 @@ export function Courses() {
                           <label className="item-progress-label" htmlFor={`lesson-${course.id}`}>
                             Aula
                           </label>
-                          <div className="item-progress-inputs">
-                            <input
-                              id={`lesson-${course.id}`}
-                              type="number"
-                              min={0}
-                              max={total}
-                              value={current}
-                              aria-label={`Aula atual de ${course.title}`}
-                              onChange={(event) => {
-                                const next = clampLesson(
-                                  Math.floor(Number(event.target.value) || 0),
-                                  total,
-                                )
-                                dispatch({
-                                  type: 'update-course',
-                                  course: { ...course, currentLesson: next },
-                                })
-                              }}
-                            />
-                            <span className="muted">de {total}</span>
-                            <span className="item-progress-pct">{percent}%</span>
-                          </div>
+                          <span className="item-progress-pct">{percent}%</span>
+                        </div>
+                        <div className="progress-readout">
+                          <input
+                            id={`lesson-${course.id}`}
+                            className="progress-readout-input"
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            max={total}
+                            value={current}
+                            aria-label={`Aula atual de ${course.title}`}
+                            onChange={(event) => {
+                              const next = clampLesson(
+                                Math.floor(Number(event.target.value) || 0),
+                                total,
+                              )
+                              dispatch({
+                                type: 'update-course',
+                                course: { ...course, currentLesson: next },
+                              })
+                            }}
+                          />
+                          <span className="progress-readout-sep" aria-hidden="true">
+                            /
+                          </span>
+                          <span className="progress-readout-total">{total}</span>
                         </div>
                         <ProgressBar value={percent} />
                       </div>
@@ -246,7 +251,9 @@ export function Courses() {
           <div className="form-grid">
             <Field label="Total de aulas">
               <input
+                className="input-count"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 value={draft.totalLessons || 0}
                 onChange={(e) =>
@@ -260,7 +267,9 @@ export function Courses() {
             </Field>
             <Field label="Aula atual">
               <input
+                className="input-count"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 max={draft.totalLessons || undefined}
                 value={draft.currentLesson || 0}
