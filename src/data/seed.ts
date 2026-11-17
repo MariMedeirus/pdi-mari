@@ -1104,6 +1104,8 @@ export const seedState: PlannerState = {
       notes: 'Referência para dados, consistência e sistemas distribuídos — ler por capítulos ligados ao estágio.',
       url: '',
       deadline: '',
+      totalPages: 0,
+      currentPage: 0,
     },
     {
       id: 'book-clean-code',
@@ -1113,6 +1115,8 @@ export const seedState: PlannerState = {
       notes: 'Focar em nomes, funções pequenas e o que o time já pratica no código do estágio.',
       url: '',
       deadline: '',
+      totalPages: 0,
+      currentPage: 0,
     },
   ],
   courses: [
@@ -1125,6 +1129,8 @@ export const seedState: PlannerState = {
         'Revisitar status codes, headers e idempotência ligando cada ideia a um endpoint do estágio.',
       url: '',
       deadline: '',
+      totalLessons: 0,
+      currentLesson: 0,
     },
     {
       id: 'course-sql',
@@ -1134,6 +1140,8 @@ export const seedState: PlannerState = {
       notes: 'JOIN, índice, EXPLAIN e transação — com queries do projeto real.',
       url: '',
       deadline: '',
+      totalLessons: 0,
+      currentLesson: 0,
     },
     {
       id: 'course-git',
@@ -1143,6 +1151,8 @@ export const seedState: PlannerState = {
       notes: 'Rotina de branch, commit e review. Ajustar conforme o fluxo real do time.',
       url: '',
       deadline: '',
+      totalLessons: 0,
+      currentLesson: 0,
     },
     {
       id: 'course-obs',
@@ -1152,6 +1162,8 @@ export const seedState: PlannerState = {
       notes: 'Objetivo: instrumentar um fluxo do estágio e ler o próprio dashboard.',
       url: '',
       deadline: '',
+      totalLessons: 0,
+      currentLesson: 0,
     },
     {
       id: 'course-docker',
@@ -1161,6 +1173,8 @@ export const seedState: PlannerState = {
       notes: 'Subir a stack local com confiança e entender a imagem que vai para o ambiente.',
       url: '',
       deadline: '',
+      totalLessons: 0,
+      currentLesson: 0,
     },
     {
       id: 'course-tests',
@@ -1170,6 +1184,8 @@ export const seedState: PlannerState = {
       notes: 'Unitário no domínio + integração no endpoint crítico.',
       url: '',
       deadline: '',
+      totalLessons: 0,
+      currentLesson: 0,
     },
   ],
   pillars,

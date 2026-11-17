@@ -9,11 +9,59 @@ import {
 } from 'react'
 import { SEED_VERSION, seedState } from './data/seed'
 import type {
+  Book,
+  Course,
   PlannerAction,
   PlannerState,
   SkillCheck,
   SkillPillar,
 } from './types'
+
+function asNonNegInt(value: unknown, fallback = 0): number {
+  const n = typeof value === 'number' ? value : Number(value)
+  if (!Number.isFinite(n) || n < 0) return fallback
+  return Math.floor(n)
+}
+
+function normalizeCourse(raw: unknown): Course | null {
+  if (!raw || typeof raw !== 'object') return null
+  const c = raw as Partial<Course> & Record<string, unknown>
+  if (typeof c.id !== 'string' || typeof c.title !== 'string') return null
+  return {
+    id: c.id,
+    title: c.title,
+    platform: typeof c.platform === 'string' ? c.platform : '',
+    status:
+      c.status === 'realizado' || c.status === 'em_andamento' || c.status === 'futuro'
+        ? c.status
+        : 'futuro',
+    notes: typeof c.notes === 'string' ? c.notes : '',
+    url: typeof c.url === 'string' ? c.url : '',
+    deadline: typeof c.deadline === 'string' ? c.deadline : '',
+    totalLessons: asNonNegInt(c.totalLessons),
+    currentLesson: asNonNegInt(c.currentLesson),
+  }
+}
+
+function normalizeBook(raw: unknown): Book | null {
+  if (!raw || typeof raw !== 'object') return null
+  const b = raw as Partial<Book> & Record<string, unknown>
+  if (typeof b.id !== 'string' || typeof b.title !== 'string') return null
+  return {
+    id: b.id,
+    title: b.title,
+    platform: typeof b.platform === 'string' ? b.platform : '',
+    status:
+      b.status === 'realizado' || b.status === 'em_andamento' || b.status === 'futuro'
+        ? b.status
+        : 'futuro',
+    notes: typeof b.notes === 'string' ? b.notes : '',
+    url: typeof b.url === 'string' ? b.url : '',
+    deadline: typeof b.deadline === 'string' ? b.deadline : '',
+    totalPages: asNonNegInt(b.totalPages),
+    currentPage: asNonNegInt(b.currentPage),
+  }
+}
 
 const STORAGE_KEY = 'mariana-mederios-planner'
 const VERSION_KEY = 'mariana-mederios-planner-version'
@@ -55,9 +103,15 @@ function loadState(): PlannerState {
     if (!raw) return seedState
     const saved = JSON.parse(raw) as PlannerState
     const removedCheckIds = saved.removedCheckIds ?? []
+    const courses = (saved.courses ?? seedState.courses)
+      .map(normalizeCourse)
+      .filter((c): c is Course => c !== null)
+    const books = (saved.books ?? seedState.books)
+      .map(normalizeBook)
+      .filter((b): b is Book => b !== null)
     return {
-      courses: saved.courses ?? seedState.courses,
-      books: saved.books ?? seedState.books,
+      courses: courses.length > 0 ? courses : seedState.courses,
+      books: books.length > 0 ? books : seedState.books,
       goals: saved.goals ?? seedState.goals,
       topics: saved.topics ?? seedState.topics,
       tasks: saved.tasks ?? seedState.tasks,
@@ -304,9 +358,16 @@ export function normalizeImportedState(raw: unknown): PlannerState {
     ? inner.removedCheckIds.filter((id): id is string => typeof id === 'string')
     : []
 
+  const courses = (inner.courses as unknown[])
+    .map(normalizeCourse)
+    .filter((c): c is Course => c !== null)
+  const books = (Array.isArray(inner.books) ? inner.books : seedState.books)
+    .map(normalizeBook)
+    .filter((b): b is Book => b !== null)
+
   return {
-    courses: inner.courses,
-    books: Array.isArray(inner.books) ? inner.books : seedState.books,
+    courses: courses.length > 0 ? courses : seedState.courses,
+    books: books.length > 0 ? books : seedState.books,
     goals: inner.goals,
     topics: inner.topics,
     tasks: Array.isArray(inner.tasks) ? inner.tasks : seedState.tasks,

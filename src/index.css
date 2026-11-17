@@ -618,6 +618,63 @@ main {
   gap: 16px;
 }
 
+.course-card {
+  display: grid;
+  gap: 12px;
+}
+
+.course-card h3,
+.course-card > p {
+  margin: 0;
+}
+
+.item-progress {
+  display: grid;
+  gap: 8px;
+}
+
+.item-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-progress-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.item-progress-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item-progress-inputs input {
+  width: 4.5rem;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-progress-pct {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 2.75rem;
+  text-align: right;
+}
+
+.item-progress-empty {
+  margin: 0;
+}
+
 .goal-card h3,
 .goal-card p,
 .task-card h3,

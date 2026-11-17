@@ -19,6 +19,10 @@ export interface Course {
   notes: string
   url: string
   deadline: string
+  /** Total de aulas do curso (0 = progresso não configurado). */
+  totalLessons: number
+  /** Aula atual (1-based ou 0 se ainda não começou). */
+  currentLesson: number
 }
 
 export type BookStatus = CourseStatus
@@ -31,6 +35,10 @@ export interface Book {
   notes: string
   url: string
   deadline: string
+  /** Total de páginas do livro (0 = progresso não configurado). */
+  totalPages: number
+  /** Página atual. */
+  currentPage: number
 }
 
 export type SkillCategory = 'tecnica' | 'comportamental'
